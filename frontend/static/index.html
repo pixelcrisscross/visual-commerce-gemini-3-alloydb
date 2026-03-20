@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hospital Control Tower</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body x-data="appState()">
+
+    <!-- TOP STATUS BAR -->
+    <div class="results-header" :class="{'visible': diagnosisResult}">
+        <div class="results-header-content">
+
+            <div class="result-item">
+                <span class="result-label">Disease</span>
+                <span class="result-value highlight"
+                    x-text="diagnosisResult?.disease || '—'"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="result-label">Severity</span>
+                <span class="result-value"
+                    x-text="diagnosisResult?.severity || '—'"></span>
+            </div>
+
+            <div class="result-item">
+                <span class="result-label">Confidence</span>
+                <span class="result-value"
+                    x-text="diagnosisResult?.confidence || '—'"></span>
+            </div>
+
+            <div class="result-item" x-show="doctorResult">
+                <span class="result-label">Doctor</span>
+                <span class="result-value"
+                    x-text="doctorResult?.name || '—'"></span>
+            </div>
+
+        </div>
+
+        <button @click="resetUpload()" class="btn btn-sm">
+            New Scan
+        </button>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h1 class="hero-title">AI-Powered Hospital System</h1>
+        <p class="hero-subtitle">Scan → Diagnosis → Doctor → Treatment</p>
+    </header>
+
+    <!-- MAIN -->
+    <div class="app-container">
+
+        <!-- WORKFLOW -->
+        <div class="workflow-panel">
+            <h3>Medical Workflow</h3>
+
+            <div class="timeline-steps">
+                <div class="timeline-step" :class="{'active': step >= 0}">Upload</div>
+                <div class="timeline-step" :class="{'active': step >= 1}">Diagnosis</div>
+                <div class="timeline-step" :class="{'active': step >= 2}">Doctor</div>
+                <div class="timeline-step" :class="{'active': step >= 3}">Treatment</div>
+                <div class="timeline-step" :class="{'active': step >= 4}">Complete</div>
+            </div>
+        </div>
+
+        <!-- STEP 0: UPLOAD -->
+        <section x-show="step === 0" class="act">
+
+            <div class="upload-area"
+                @dragover.prevent="isDragging = true"
+                @dragleave.prevent="isDragging = false"
+                @drop.prevent="handleDrop($event)">
+
+                <template x-if="!uploadedImage">
+                    <label class="upload-label">
+                        <span>Upload X-ray / MRI / CT</span>
+                        <input type="file" hidden accept="image/*"
+                            @change="handleFileSelect($event)">
+                    </label>
+                </template>
+
+                <template x-if="uploadedImage">
+                    <img :src="uploadedImage" class="uploaded-preview">
+                </template>
+
+            </div>
+
+            <button @click="startAnalysis()" class="btn btn-primary"
+                x-show="uploadedImage && !isProcessing">
+                Start Diagnosis
+            </button>
+
+        </section>
+
+        <!-- STEP 1: DIAGNOSIS -->
+        <section x-show="step === 1" class="act">
+
+            <img :src="uploadedImage" class="uploaded-preview">
+
+            <!-- Thoughts -->
+            <div class="thought-overlay" x-show="currentThought">
+                <span x-text="currentThought"></span>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-bar">
+                <div class="progress-fill"
+                    :style="`width: ${progressPercent}%`"></div>
+            </div>
+
+            <!-- Result -->
+            <div class="result-container" x-show="diagnosisResult">
+                <h2 x-text="diagnosisResult.summary"></h2>
+            </div>
+
+        </section>
+
+        <!-- STEP 2: DOCTOR -->
+        <section x-show="step === 2" class="act">
+
+            <div x-show="!doctorResult">
+                <p>Finding best specialist...</p>
+            </div>
+
+            <div x-show="doctorResult">
+                <h3>Doctor Assigned</h3>
+
+                <p><strong>Name:</strong>
+                    <span x-text="doctorResult.name"></span>
+                </p>
+
+                <p><strong>Specialization:</strong>
+                    <span x-text="doctorResult.specialization"></span>
+                </p>
+
+                <p><strong>Experience:</strong>
+                    <span x-text="doctorResult.experience"></span>
+                </p>
+
+                <button @click="step = 3" class="btn btn-primary">
+                    Continue
+                </button>
+            </div>
+
+        </section>
+
+        <!-- STEP 3: TREATMENT -->
+        <section x-show="step === 3" class="act">
+
+            <div x-show="!treatmentResult">
+                <p>Preparing treatment plan...</p>
+            </div>
+
+            <div x-show="treatmentResult">
+                <h3>Treatment Plan</h3>
+
+                <p x-text="treatmentResult.plan"></p>
+
+                <h4>Medicines</h4>
+                <ul>
+                    <template x-for="med in treatmentResult.medicines">
+                        <li x-text="med"></li>
+                    </template>
+                </ul>
+
+                <button @click="step = 4" class="btn btn-primary">
+                    Finish
+                </button>
+            </div>
+
+        </section>
+
+        <!-- STEP 4: COMPLETE -->
+        <section x-show="step === 4" class="act">
+
+            <h2>Diagnosis Complete ✅</h2>
+
+            <p><strong>Disease:</strong>
+                <span x-text="diagnosisResult?.disease"></span>
+            </p>
+
+            <p><strong>Doctor:</strong>
+                <span x-text="doctorResult?.name"></span>
+            </p>
+
+            <button @click="resetUpload()" class="btn btn-primary">
+                New Patient
+            </button>
+
+        </section>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+
+</body>
+</html>

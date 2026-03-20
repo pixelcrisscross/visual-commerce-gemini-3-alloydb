@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pg8000
+google-cloud-alloydb-connector
+google-genai
+requests
+python-dotenv

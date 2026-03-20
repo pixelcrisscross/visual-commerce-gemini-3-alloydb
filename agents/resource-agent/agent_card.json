@@ -1,0 +1,11 @@
+{
+  "name": "Hospital Resource Agent",
+  "description": "Allocates hospital resources like ICU beds and doctors",
+  "skills": [
+    {
+      "id": "allocate_resources",
+      "name": "Allocate Resources",
+      "description": "Assign ICU beds and doctors based on risk level"
+    }
+  ]
+}

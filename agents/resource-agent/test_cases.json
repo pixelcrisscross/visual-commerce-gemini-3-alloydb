@@ -1,0 +1,14 @@
+[
+  {
+    "risk_level": "CRITICAL"
+  },
+  {
+    "risk_level": "HIGH"
+  },
+  {
+    "risk_level": "MEDIUM"
+  },
+  {
+    "risk_level": "LOW"
+  }
+]

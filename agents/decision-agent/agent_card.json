@@ -1,0 +1,11 @@
+{
+  "name": "Hospital Decision Agent",
+  "description": "AI decision-making engine for patient care",
+  "skills": [
+    {
+      "id": "make_decision",
+      "name": "Make Decision",
+      "description": "Analyze vitals and generate medical decisions"
+    }
+  ]
+}

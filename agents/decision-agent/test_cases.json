@@ -1,0 +1,14 @@
+[
+  {
+    "heart_rate": 130,
+    "oxygen": 82
+  },
+  {
+    "heart_rate": 110,
+    "oxygen": 90
+  },
+  {
+    "heart_rate": 85,
+    "oxygen": 97
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "name": "Hospital Medical Agent",
+  "description": "Semantic diagnosis using AlloyDB ScaNN",
+  "skills": [
+    {
+      "id": "search_medical_cases",
+      "name": "Search Medical Cases",
+      "description": "Find diagnosis using vector similarity"
+    }
+  ]
+}

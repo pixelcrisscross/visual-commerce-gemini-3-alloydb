@@ -1,0 +1,11 @@
+{
+  "name": "Hospital Patient Agent",
+  "description": "Extracts patient vitals using Gemini Vision",
+  "skills": [
+    {
+      "id": "analyze_patient",
+      "name": "Analyze Patient",
+      "description": "Extract vitals from ICU monitor images"
+    }
+  ]
+}
